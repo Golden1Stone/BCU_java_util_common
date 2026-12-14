@@ -31,20 +31,6 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 			return path;
 		}
 	}
-
-	public enum LethEff implements EffType<LethEff> {
-		BUFF("_down"), DEBUFF("_up");
-
-		private final String path;
-
-		LethEff(String str) {
-			path = str;
-		}
-
-		@Override
-		public String path() { return path; }
-	}
-
 	public enum BarrierEff implements EffType<BarrierEff> {
 		BREAK("_breaker"), DESTR("_destruction"), NONE("");
 
@@ -307,6 +293,10 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		public EffAnim<DefEff> A_IMUATKCD;
 		@Order(85)
 		public EffAnim<DefEff> A_FEVER;
+		@Order(86)
+		public EffAnim<LuckEff> A_LUCK;
+		@Order(87)
+		public EffAnim<LuckEff> A_E_LUCK;
 
 		public EffAnim<?>[] values() {
 			Field[] fld = FieldOrder.getDeclaredFields(EffAnimStore.class);
@@ -410,6 +400,35 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		private final String path;
 
 		WeakUpEff(String str) {
+			path = str;
+		}
+
+		@Override
+		public String path() {
+			return path;
+		}
+	}
+
+
+	public enum LethEff implements EffType<LethEff> {
+		BUFF("_down"), DEBUFF("_up");
+
+		private final String path;
+
+		LethEff(String str) {
+			path = str;
+		}
+
+		@Override
+		public String path() { return path; }
+	}
+
+	public enum LuckEff implements EffType<LuckEff> {
+		BUFF("_buff"), DEBUFF("_debuff"), SET("_set");
+
+		private final String path;
+
+		LuckEff(String str) {
 			path = str;
 		}
 
@@ -708,6 +727,18 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		VImg vimucd = new VImg(imucd + ".png");
 		ImgCut icimucd = ImgCut.newIns(imucd + ".imgcut");
 		effas.A_IMUATKCD = new EffAnim<>(imucd, vimucd, icimucd, DefEff.values());
+
+		String customDir = "./custom";
+
+		String luck = customDir + "/Luck/luck_eff";
+		VImg vluck = new VImg(luck + ".png");
+		ImgCut icluck = ImgCut.newIns(luck + ".imgcut");
+		effas.A_LUCK = new EffAnim<>(luck, vluck, icluck, LuckEff.values());
+		luck = customDir + "/Luck/luck_eff";
+		icluck = ImgCut.newIns(luck + ".imgcut");
+		vluck = new VImg(luck + ".png");
+		effas.A_E_LUCK = new EffAnim<>(luck, vluck, icluck, LuckEff.values());
+		effas.A_E_LUCK.rev = true;
 		readFever();
 	}
 	public static void readFever() {

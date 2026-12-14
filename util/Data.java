@@ -243,7 +243,7 @@ public class Data {
 				try {
 					Field[] fs = getDeclaredFields();
 					for (Field f : fs)
-						if (f.getType() == int.class)
+						if (f.getType() == int.class || f.getType().isEnum())
 							f.set(this, 0);
 						else if (IntType.class.isAssignableFrom(f.getType()))
 							f.set(this, (f.getType().getDeclaredConstructor().newInstance()));
@@ -278,7 +278,7 @@ public class Data {
 				try {
 					Field[] fs = getDeclaredFields();
 					for (Field f : fs)
-						if (f.getType() == int.class) {
+						if (f.getType() == int.class || f.getType().isEnum()) {
 							Object o = f.get(this);
 
 							if(f.getName().equals("prob") && ((Integer) o) == 0)
@@ -302,7 +302,7 @@ public class Data {
 			public int get(int i) {
 				try {
 					Field f = getDeclaredFields()[i];
-					return f.getType() == int.class ? f.getInt(this) : ((IntType) f.get(this)).toInt();
+					return f.getType() == int.class || f.getType().isEnum() ? f.getInt(this) : ((IntType) f.get(this)).toInt();
 				} catch (Exception e) {
 					e.printStackTrace();
 					return 0;
@@ -360,7 +360,7 @@ public class Data {
 			public void set(int i, int v) {
 				try {
 					Field f = getDeclaredFields()[i];
-					if (f.getType() == int.class)
+					if (f.getType() == int.class || f.getType().isEnum())
 						f.set(this, v);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -371,7 +371,7 @@ public class Data {
 				try {
 					Field[] fs = getDeclaredFields();
 					for (Field f : fs)
-						if (f.getType().isPrimitive())
+						if (f.getType().isPrimitive() || f.getType().isEnum())
 							f.set(this, f.get(pi));
 						else if (IntType.class.isAssignableFrom(f.getType()))
 							f.set(this, ((IntType) f.get(pi)).clone());
@@ -794,6 +794,18 @@ public class Data {
 		}
 
 		@JsonClass(noTag = NoTag.LOAD)
+		public static class LUCK extends ProcItem {
+			@Order(0)
+			public int prob;
+			@Order(1)
+			public CommonStatic.LuckType type;
+			@Order(2)
+			public int time;
+			@Order(3)
+			public int mult;
+		}
+
+		@JsonClass(noTag = NoTag.LOAD)
 		public static class MULTCOUNT extends ProcItem {
 			@Order(0)
 			public int mult;
@@ -966,6 +978,10 @@ public class Data {
 		public final IMUAD IMUDELAY = new IMUAD();
 		@Order(66)
 		public final MULTCOUNT CDDEC = new MULTCOUNT();
+		@Order(67)
+		public final LUCK LUCK = new LUCK();
+		@Order(69)
+		public final IMUAD IMULUCK = new IMUAD();
 
 		// Talent orbs, shouldn't be given @Order unless allowed as editable fields
 		public final MINIVOLC MINIDEATHSURGE = new MINIVOLC(); // TODO: implement this as a normal ability?
@@ -1358,7 +1374,9 @@ public class Data {
 	public static final int P_DELAY = 64; // Works like Speed
 	public static final int P_IMUDELAY = 65;
 	public static final int P_CDDEC = 66; // Decreases cooldown
-	public static final byte PROC_TOT = 67;
+	public static final int P_LUCK = 67;
+	public static final int P_IMULUCK = 68;
+	public static final byte PROC_TOT = 69;
 	public static final byte PROC_WIDTH = 6;
 
 	public static final int SCORE_WEAK = 0;
@@ -1439,7 +1457,8 @@ public class Data {
 			true, //imu.lethargy
 			false, //delay
 			true, //imu delay
-			true //cooldown decrease
+			true, //cooldown decrease
+			true, //luck
 	};
 
 	/**
@@ -1451,7 +1470,7 @@ public class Data {
 	 * Procs in this list are removed when an unit is hit and has a barrier or Aku shield active
 	 */
 	public static final byte[] REMOVABLE_PROC = {
-			P_STOP, P_SLOW, P_WEAK, P_CURSE, P_SEAL, P_POISON, P_ARMOR, P_SPEED, P_LETHARGY, P_DELAY
+			P_STOP, P_SLOW, P_WEAK, P_CURSE, P_SEAL, P_POISON, P_ARMOR, P_SPEED, P_LETHARGY, P_DELAY, P_LUCK
 	};
 
 	public static final byte WT_WAVE = 1;
@@ -1676,7 +1695,9 @@ public class Data {
 	public static final byte A_E_GREEN_GUARD = 66;
 	public static final byte A_LETHARGY = 67;
 	public static final byte A_LETHARGY_UP = 68;
-	public static final byte A_TOT = 69;
+	public static final byte A_LUCK = 69;
+	public static final byte A_E_LUCK = 70;
+	public static final byte A_TOT = 71;
 	public static final byte[] A_POIS = { A_POI0, A_POI1, A_POI2, A_POI3, A_POI4, A_POI5, A_POI6, A_POI7 };
 
 	// atk type index used in filter page

@@ -110,10 +110,11 @@ public class AssetLoader {
 			CommonStatic.ctx.noticeErr(e, ErrType.FATAL, "failed to read asset");
 		}
 		try {
-			File folder = new File(CommonStatic.ctx.getBCUFolder(), "./assets/custom");
+			File folder = new File(CommonStatic.ctx.getBCUFolder(), "./assets");
 			if (folder.exists()) {
 				VFileRoot vr = new VFileRoot(".");
 				add(vr, folder);
+				vr.list().removeIf(vf -> !vf.getName().equals("custom"));
 				VFile.getBCFileTree().merge(vr);
 			}
 		} catch (Exception e) {
@@ -133,9 +134,9 @@ public class AssetLoader {
 
 			for (File f : fileList) {
 				if(f.getName().endsWith("custom.asset.bcuzip")) {
-					Map<String, File> sub = map.computeIfAbsent("custom", k -> new TreeMap<>());
+					Map<String, File> sub = map.computeIfAbsent("assets/custom", k -> new TreeMap<>());
 
-					sub.put("custom", f);
+					sub.put("assets/custom", f);
 
 					continue;
 				}
@@ -151,7 +152,7 @@ public class AssetLoader {
 			for (Entry<String, Map<String, File>> emain : map.entrySet()) {
 				String targetName;
 
-				if(emain.getKey().equals("custom")) {
+				if(emain.getKey().equals("assets/custom")) {
 					targetName = "./assets/"+emain.getKey()+".assets.bcuzips";
 				} else {
 					targetName = "./assets/" + emain.getKey() + "xxxx.assets.bcuzips";

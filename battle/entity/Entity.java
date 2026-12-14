@@ -346,6 +346,13 @@ public abstract class Entity extends AbEntity {
 				}
 
 				effs[id] = eff.getEAnim(index);
+			} else if (t == P_LUCK) {
+				int id = dire == -1 ? A_LUCK : A_E_LUCK;
+				EffAnim<LuckEff> eff = dire == -1 ? effas().A_LUCK : effas().A_E_LUCK;
+				LuckEff index = status[P_LUCK][1] < 100 ? LuckEff.DEBUFF : LuckEff.BUFF;
+				if (status[P_LUCK][2] == 1) index = status[P_LUCK][1] < 0 ? LuckEff.DEBUFF : LuckEff.BUFF;
+				else if (status[P_LUCK][2] == 2) index = LuckEff.SET;
+				effs[id] = eff.getEAnim(index);
 			} else if (t == P_SPEEDUP) {
 				int id = dire == -1 ? A_SPEED : A_E_SPEED;
 				EffAnim<SpeedEff> eff = dire == -1 ? effas().A_SPEED : effas().A_E_SPEED;
@@ -507,6 +514,11 @@ public abstract class Entity extends AbEntity {
 
 			if (status[P_LETHARGY][0] == 0) {
 				byte id = A_LETHARGY;
+				effs[id] = null;
+			}
+
+			if (status[P_LUCK][0] == 0) {
+				byte id = dire == -1 ? A_LUCK : A_E_LUCK;
 				effs[id] = null;
 			}
 
@@ -1802,7 +1814,7 @@ public abstract class Entity extends AbEntity {
 					Proc reflectProc = Proc.blank();
 					String[] par = { "CRIT", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "CURSE", "SNIPER", "VOLC", "MINIVOLC", "WAVE",
 							"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "ARMOR", "SPEED", "LETHARGY", "SHIELDBREAK", "MINIWAVE",
-							"DELAY" };
+							"DELAY", "LUCK" };
 
 					if (counter.type.procType == 1 || counter.type.procType == 3)
 						for (String s0 : par)
@@ -2133,6 +2145,20 @@ public abstract class Entity extends AbEntity {
 				status[P_LETHARGY][2] = atkProc.LETHARGY.type;
 
 				anim.getEff(P_LETHARGY); // This is the thing where it does the thing
+			} else
+				anim.getEff(INV);
+		}
+
+		if (atkProc.LUCK.time > 0) {
+			int res = Proc.checkSmartImu(atkProc.LUCK.mult, getProc().IMULUCK.smartImu, getProc().IMULUCK.mult < 0) ? getProc().IMULUCK.mult : 0;
+
+			if (res < 100) {
+				int val = (int) (atkProc.LUCK.time * time);
+				status[P_LUCK][0] = val * (100 - res) / 100;
+				status[P_LUCK][1] = atkProc.LUCK.mult;
+				status[P_LUCK][2] = atkProc.LUCK.type.ordinal();
+
+				anim.getEff(P_LUCK);
 			} else
 				anim.getEff(INV);
 		}
@@ -2711,6 +2737,8 @@ public abstract class Entity extends AbEntity {
 			status[P_SPEED][0]--;
 		if (status[P_LETHARGY][0] > 0)
 			status[P_LETHARGY][0]--;
+		if (status[P_LUCK][0] > 0)
+			status[P_LUCK][0]--;
 		if (status[P_BSTHUNT][0] > 0)
 			status[P_BSTHUNT][0]--;
 		else if (status[P_BSTHUNT][1] > 0) {

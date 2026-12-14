@@ -811,6 +811,19 @@ public class Editors {
 		}));
 
 		map().put("IMUDELAY", imuad);
+
+		map().put("LUCK", new EditControl<>(Proc.LUCK.class, (t) -> {
+			t.prob = MathUtil.clip(t.prob, 0, 100);
+			if (t.prob == 0) {
+				t.time = t.mult = 0;
+				t.type = CommonStatic.LuckType.LUCK_PERC;
+			} else {
+				if (t.type != CommonStatic.LuckType.LUCK_ADD) t.mult = Math.max(0, t.mult);
+				t.time = Math.max(1, t.time);
+			}
+		}));
+
+		map().put("IMULUCK", imuad);
 	}
 
 	private static void setComponentVisibility(EditorGroup egg, boolean boo, int field) {

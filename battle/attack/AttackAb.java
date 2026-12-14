@@ -187,6 +187,27 @@ public abstract class AttackAb extends BattleObj {
 					else
 						proc.ARMOR.time *= (int) ((100 - imus.IMUARMOR.block) / 100.0);
 				}
+				if (proc.LUCK.time > 0)
+				{
+					boolean BlockSmartLuck = false;
+					switch (proc.LUCK.type) {
+						case LUCK_PERC:
+						case LUCK_SET:
+							BlockSmartLuck = Proc.checkSmartImu(proc.LUCK.mult + 100, imus.IMULUCK.smartImu, imus.IMULUCK.block < 0);
+							break;
+						case LUCK_ADD:
+							BlockSmartLuck = Proc.checkSmartImu(proc.LUCK.mult, imus.IMULUCK.smartImu, imus.IMULUCK.block < 0);
+							break;
+					}
+					if (imus.IMULUCK.block != 0 && BlockSmartLuck) {
+						if (imus.IMULUCK.block > 0)
+							blocked = true;
+						if (imus.IMULUCK.block == 100)
+							proc.LUCK.clear();
+						else
+							proc.LUCK.time *= (int) ((100 - imus.IMULUCK.block) / 100.0);
+					}
+				}
 				if (proc.SPEED.time > 0 && imus.IMUSPEED.block != 0) {
 					boolean b;
 					if (proc.SPEED.type != 2)

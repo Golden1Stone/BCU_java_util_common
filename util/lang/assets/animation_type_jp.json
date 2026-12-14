@@ -32,6 +32,11 @@
     "UP": "増加",
     "DOWN": "減少"
   },
+  "LuckEff": {
+    "BUFF": "buff",
+    "DEBUFF": "debuff",
+    "SET": "set"
+  },
   "WaveType": {
     "DEF": "デフォルト"
   },

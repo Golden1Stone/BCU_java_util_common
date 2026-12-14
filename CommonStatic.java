@@ -12,11 +12,14 @@ import common.system.fake.FakeImage;
 import common.util.Data;
 import common.util.anim.ImgCut;
 import common.util.anim.MaModel;
+import common.util.lang.ProcLang;
 import common.util.pack.EffAnim.EffAnimStore;
 import common.util.pack.NyCastle;
 import common.util.pack.bgeffect.BackgroundEffect;
 import common.util.stage.Music;
 import common.util.unit.UnitLevel;
+import page.MainLocale;
+import page.Page;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -30,11 +33,31 @@ import static java.lang.Character.isDigit;
 public class CommonStatic {
 
 	public enum LayerType {
-		ORIG, SET, RELATIVE;
+		ORIG("Original"), SET("Set"), RELATIVE("Relative");
+
+		private final String displayName;
+
+		LayerType(String displayName) {
+			this.displayName = displayName;
+		}
 
 		@Override
 		public String toString() {
-			return name();
+			return displayName;
+		}
+	}
+	public enum LuckType {
+		LUCK_PERC("Percentage Change"), LUCK_ADD("Value Change"), LUCK_SET("Set Change");
+
+		private final String displayName;
+
+		LuckType(String displayName) {
+			this.displayName = displayName;
+		}
+
+		@Override
+		public String toString() {
+			return displayName;
 		}
 	}
 
