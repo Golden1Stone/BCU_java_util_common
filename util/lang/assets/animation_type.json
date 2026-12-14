@@ -41,6 +41,11 @@
         "UP": "increase",
         "DOWN": "decrease"
     },
+    "LuckEff": {
+        "BUFF": "buff",
+        "DEBUFF": "debuff",
+        "SET": "set"
+    },
     "WaveType": {
         "DEF": "default"
     },

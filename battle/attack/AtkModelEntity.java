@@ -13,6 +13,10 @@ import common.util.Data.Proc.SUMMON;
 import common.util.Data.Proc.TEXT;
 import common.util.stage.StageLimit;
 import common.util.unit.Level;
+import org.jcodec.common.tools.MathUtil;
+
+import java.lang.reflect.Field;
+import java.util.Arrays;
 
 public abstract class AtkModelEntity extends AtkModelAb {
 
@@ -330,20 +334,41 @@ public abstract class AtkModelEntity extends AtkModelAb {
 		String[] par = {
 				"CRIT", "WAVE", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "MOVEWAVE", "CURSE", "SNIPER",
 				"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "VOLC", "ARMOR", "SPEED", "LETHARGY", "MINIWAVE", "SHIELDBREAK",
-				"MINIVOLC", "METALKILL", "BLAST", "DELAY"
+				"MINIVOLC", "METALKILL", "BLAST", "DELAY", "LUCK"
 		};
 
-		for (String s0 : par)
-			if (getProc(ind).get(s0).perform(b.r))
+		for (String s0 : par) {
+			Proc.ProcItem theProcs = getProc(ind).get(s0).clone();
+			if (e.status[P_LUCK][0] > 0) {
+				try{
+					Field f = theProcs.getClass().getDeclaredField("prob");
+					double mult = e.status[P_LUCK][1] * 0.01;
+					switch (e.status[P_LUCK][2]) {
+						case 0:
+							f.setInt(theProcs, (int) (MathUtil.clip((int)(f.getInt(theProcs) * mult),0,100)));
+							break;
+						case 1:
+							mult = e.status[P_LUCK][1];
+							f.setInt(theProcs,  (MathUtil.clip((int)(f.getInt(theProcs) + mult),0,100)));
+							break;
+						case 2: f.setInt(theProcs, e.status[P_LUCK][1]); break;
+					}
+
+				} catch (NoSuchFieldException | IllegalAccessException ignored) {
+
+				}
+			}
+			if (theProcs.perform(b.r))
 				if (s0.equals("SUMMON")) {
 					SUMMON sprc = getProc(ind).SUMMON;
 					SUMMON.TYPE conf = sprc.type;
 					if (!conf.on_hit && !conf.on_kill)
-						summon(sprc, e, acs[ind],0);
+						summon(sprc, e, acs[ind], 0);
 					else
 						proc.SUMMON.set(sprc);
 				} else
 					proc.get(s0).set(getProc(ind).get(s0));
+		}
 
 		if (getProc(ind).TEXT.prob != 0 && getProc(ind).TEXT.type.on_hit && getProc(ind).TEXT.perform(b.r))
 			proc.TEXT.set(getProc(ind).TEXT);

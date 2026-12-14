@@ -332,6 +332,11 @@ public class Res extends ImgCore {
 		aux.icon[1][P_SPEEDUP] = new VImg("./org/page/icons/Speed.png");
 		aux.icon[1][P_HPREGEN] = new VImg("./org/page/icons/Regeneration.png");
 		aux.icon[1][P_LETHARGY] = new VImg("./org/page/icons/Lethargy.png");
+		VImg luckImg = new VImg("./custom/Luck/luck_icon.png");
+		ImgCut luckImgCut = ImgCut.newIns("./custom/Luck/luck_icon.imgcut");
+		FakeImage[] luckparts = luckImgCut.cut(luckImg.getImg());
+		aux.icon[1][P_LUCK] = new VImg(luckparts[1]);
+		aux.icon[1][P_IMULUCK] = new VImg(luckparts[2]);
 		CommonStatic.getConfig().icon = false;
 	}
 

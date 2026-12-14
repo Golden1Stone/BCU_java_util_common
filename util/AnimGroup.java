@@ -144,7 +144,7 @@ public class AnimGroup {
             otherGroup.add(groupName, arr);
         }
 
-        obj.add("custom", otherGroup);
+        obj.add("assets/custom", otherGroup);
 
         return obj;
     }
@@ -177,8 +177,8 @@ public class AnimGroup {
             }
         }
 
-        if(obj.has("custom")) {
-            JsonObject custom = obj.getAsJsonObject("custom");
+        if(obj.has("assets/custom")) {
+            JsonObject custom = obj.getAsJsonObject("assets/custom");
 
             for(String groupName : custom.keySet()) {
                 JsonArray arr = custom.getAsJsonArray(groupName);

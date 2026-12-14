@@ -45,6 +45,7 @@ public class AnimTypeLocale {
 		Collections.addAll(TYPES, EffAnim.DmgCap.values());
 		Collections.addAll(TYPES, EffAnim.GuardEff.values());
 		Collections.addAll(TYPES, EffAnim.BlastEff.values());
+		Collections.addAll(TYPES, EffAnim.LuckEff.values());
 	}
 
 	public static void read() {
