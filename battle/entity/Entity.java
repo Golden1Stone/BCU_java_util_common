@@ -26,7 +26,9 @@ import common.util.stage.Music;
 import common.util.stage.StageLimit;
 import common.util.unit.Level;
 import common.util.unit.Trait;
+import org.jcodec.common.tools.MathUtil;
 
+import java.lang.reflect.Field;
 import java.util.*;
 
 /**
@@ -2418,7 +2420,27 @@ public abstract class Entity extends AbEntity {
 		}
 		// lethal strike
 		if (getProc().LETHAL.prob > 0 && health <= 0) {
-			if (status[P_LETHAL][0] == 0 && getProc().LETHAL.perform(basis.r)) {
+			Proc.ProcItem theProcs = getProc().LETHAL.clone();
+			if (status[P_LUCK][0] > 0) {
+				try{
+					Field f = theProcs.getClass().getDeclaredField("prob");
+					double mult = status[P_LUCK][1] * 0.01;
+					switch (status[P_LUCK][2]) {
+						case 0:
+							f.setInt(theProcs, (int) (MathUtil.clip((int)(f.getInt(theProcs) * mult),0,100)));
+							break;
+						case 1:
+							mult = status[P_LUCK][1];
+							f.setInt(theProcs,  (MathUtil.clip((int)(f.getInt(theProcs) + mult),0,100)));
+							break;
+						case 2: f.setInt(theProcs, status[P_LUCK][1]); break;
+					}
+
+				} catch (NoSuchFieldException | IllegalAccessException ignored) {
+
+				}
+			}
+			if (status[P_LETHAL][0] == 0 && theProcs.perform(basis.r)) {
 				health = 1;
 				anim.getEff(P_LETHAL);
 			}

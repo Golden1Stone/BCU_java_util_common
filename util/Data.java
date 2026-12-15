@@ -896,17 +896,17 @@ public class Data {
 			public int type;
 		}
 
-        @JsonClass(noTag = NoTag.LOAD)
-        public static class LUCK extends ProcItem {
-            @Order(0)
-            public int prob;
-            @Order(1)
-            public CommonStatic.LuckType type;
-            @Order(2)
-            public int time;
-            @Order(3)
-            public int mult;
-        }
+		@JsonClass(noTag = NoTag.LOAD)
+		public static class LUCK extends ProcItem {
+			@Order(0)
+			public int prob;
+			@Order(1)
+			public CommonStatic.LuckType type = CommonStatic.LuckType.LUCK_PERC;
+			@Order(2)
+			public int time;
+			@Order(3)
+			public int mult;
+		}
 
         @JsonClass(noTag = NoTag.LOAD)
 		public static class MULTCOUNT extends ProcItem {
