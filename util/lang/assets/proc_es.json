@@ -1562,7 +1562,7 @@
         "abbr_name": "Luck",
         "full_name": "Luck",
         "tooltip": null,
-        "format": "(prob)% chance to apply Luck, [(type.ordinal()==0){multiplying}(type.ordinal()==1){increasing}(type.ordinal()==2){setting}] the probability of every ability to (mult)%.",
+        "format": "(prob)% chance to apply Luck [(type!=null){, [(type.ordinal()==0){multiplying}(type.ordinal()==1){increasing}(type.ordinal()==2){setting}] the probability of every ability to (mult)% for (time)f}].",
         "class": {
             "prob": {
                 "name": "chance",

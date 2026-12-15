@@ -798,7 +798,7 @@ public class Data {
 			@Order(0)
 			public int prob;
 			@Order(1)
-			public CommonStatic.LuckType type;
+			public CommonStatic.LuckType type = CommonStatic.LuckType.LUCK_PERC;
 			@Order(2)
 			public int time;
 			@Order(3)

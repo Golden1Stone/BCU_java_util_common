@@ -814,6 +814,7 @@ public class Editors {
 
 		map().put("LUCK", new EditControl<>(Proc.LUCK.class, (t) -> {
 			t.prob = MathUtil.clip(t.prob, 0, 100);
+			if (t.type == null) t.type = CommonStatic.LuckType.LUCK_PERC;
 			if (t.prob == 0) {
 				t.time = t.mult = 0;
 				t.type = CommonStatic.LuckType.LUCK_PERC;
