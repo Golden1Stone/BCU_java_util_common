@@ -4,6 +4,7 @@ import common.battle.StageBasis;
 import common.battle.Treasure;
 import common.battle.attack.*;
 import common.battle.data.MaskAtk;
+import common.battle.data.MaskEnemy;
 import common.battle.data.MaskUnit;
 import common.battle.data.PCoin;
 import common.pack.UserProfile;
@@ -195,6 +196,21 @@ public class EUnit extends Entity {
 	public void kill(KillMode atk) {
 		super.kill(atk);
 
+		if (status[P_MONEY][0] > 1 && status[P_MONEY][3] == 0){
+			double Price = ((MaskUnit) data).getPrice();
+			switch (status[P_MONEY][2]) {
+				case 0:
+					Price *= status[P_MONEY][1] * 0.01;
+					break;
+				case 1:
+					Price += status[P_MONEY][1] * 100;
+					break;
+				case 2:
+					Price = status[P_MONEY][1] * 100;
+					break;
+			}
+			basis.addMoney(Price,false);
+		}
 		if (getProc().MONEYBACK.exists())
 			basis.money += basis.elu.price[index[0]][index[1]] * getProc().MONEYBACK.mult / 100;
 		if (getProc().CANONCHARGE.exists() && basis.cannon < basis.maxCannon - 1)

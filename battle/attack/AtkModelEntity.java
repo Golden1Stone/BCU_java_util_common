@@ -334,7 +334,7 @@ public abstract class AtkModelEntity extends AtkModelAb {
 		String[] par = {
 				"CRIT", "WAVE", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "MOVEWAVE", "CURSE", "SNIPER",
 				"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "VOLC", "ARMOR", "SPEED", "LETHARGY", "MINIWAVE", "SHIELDBREAK",
-				"MINIVOLC", "METALKILL", "BLAST", "DELAY", "LUCK"
+				"MINIVOLC", "METALKILL", "BLAST", "DELAY", "LUCK", "MONEY"
 		};
 
 		for (String s0 : par) {
@@ -342,18 +342,21 @@ public abstract class AtkModelEntity extends AtkModelAb {
 			if (e.status[P_LUCK][0] > 0) {
 				try{
 					Field f = theProcs.getClass().getDeclaredField("prob");
-					double mult = e.status[P_LUCK][1] * 0.01;
-					switch (e.status[P_LUCK][2]) {
-						case 0:
-							f.setInt(theProcs, (int) (MathUtil.clip((int)(f.getInt(theProcs) * mult),0,100)));
-							break;
-						case 1:
-							mult = e.status[P_LUCK][1];
-							f.setInt(theProcs,  (MathUtil.clip((int)(f.getInt(theProcs) + mult),0,100)));
-							break;
-						case 2: f.setInt(theProcs, e.status[P_LUCK][1]); break;
+					if (f.getInt(theProcs) != 0) {
+						double mult = e.status[P_LUCK][1] * 0.01;
+						switch (e.status[P_LUCK][2]) {
+							case 0:
+								f.setInt(theProcs, (int) (MathUtil.clip((int) (f.getInt(theProcs) * mult), 0, 100)));
+								break;
+							case 1:
+								mult = e.status[P_LUCK][1];
+								f.setInt(theProcs, (MathUtil.clip((int) (f.getInt(theProcs) + mult), 0, 100)));
+								break;
+							case 2:
+								f.setInt(theProcs, e.status[P_LUCK][1]);
+								break;
+						}
 					}
-
 				} catch (NoSuchFieldException | IllegalAccessException ignored) {
 
 				}

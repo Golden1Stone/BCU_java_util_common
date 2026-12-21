@@ -81,6 +81,7 @@ public class StageBasis extends BattleObj {
 
 	public float siz;
 	public int work_lv, money, maxMoney, cannon, maxCannon, upgradeCost, maxNum, pos, score;
+	public List<int[]> moneyup = new ArrayList<>();
 	public int[] maxRarityNum = { -1, -1, -1, -1, -1, -1 };
 	public int frontLineup = 0;
 	public boolean lineupChanging = false;
@@ -255,6 +256,16 @@ public class StageBasis extends BattleObj {
 	public int getUpgradeCost() {
 		return upgradeCost == -1 ? -1 : upgradeCost / 100;
 	}
+
+
+	public void addMoney(double amount, boolean Enemy) {
+		if (!Enemy) {
+			amount *= -1;
+		}
+		moneyup.add(new int[]{(int)(amount * 0.01),(int)(Math.random() * 150), 0,0});
+		money += (int)amount;
+	}
+
 
 	public void changeTheme(THEME th) {
 		theme = th.id;

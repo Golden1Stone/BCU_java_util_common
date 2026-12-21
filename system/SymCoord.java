@@ -21,7 +21,7 @@ public class SymCoord {
 	}
 
 	public P draw(FakeImage... fis) {
-		setSize(0, 0);
+		setSize(0,0);
 		for (FakeImage f : fis) {
 			size.x += f.getWidth();
 			size.y = Math.max(size.y, f.getHeight());

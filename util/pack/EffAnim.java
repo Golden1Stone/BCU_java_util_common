@@ -297,6 +297,8 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		public EffAnim<LuckEff> A_LUCK;
 		@Order(87)
 		public EffAnim<LuckEff> A_E_LUCK;
+		@Order(88)
+		public EffAnim<MoneyEff> A_MONEY;
 
 		public EffAnim<?>[] values() {
 			Field[] fld = FieldOrder.getDeclaredFields(EffAnimStore.class);
@@ -429,6 +431,22 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		private final String path;
 
 		LuckEff(String str) {
+			path = str;
+		}
+
+		@Override
+		public String path() {
+			return path;
+		}
+	}
+
+
+	public enum MoneyEff implements EffType<MoneyEff> {
+		BAG("_bag"), COIN("_coin"), DOLLARS("_dollars"), CAP("_cap");
+
+		private final String path;
+
+		MoneyEff(String str) {
 			path = str;
 		}
 
@@ -727,19 +745,22 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		VImg vimucd = new VImg(imucd + ".png");
 		ImgCut icimucd = ImgCut.newIns(imucd + ".imgcut");
 		effas.A_IMUATKCD = new EffAnim<>(imucd, vimucd, icimucd, DefEff.values());
+		readFever();
 
 		String customDir = "./custom";
 
-		String luck = customDir + "/Luck/luck_eff";
-		VImg vluck = new VImg(luck + ".png");
-		ImgCut icluck = ImgCut.newIns(luck + ".imgcut");
-		effas.A_LUCK = new EffAnim<>(luck, vluck, icluck, LuckEff.values());
-		luck = customDir + "/Luck/luck_eff";
-		icluck = ImgCut.newIns(luck + ".imgcut");
-		vluck = new VImg(luck + ".png");
-		effas.A_E_LUCK = new EffAnim<>(luck, vluck, icluck, LuckEff.values());
+		String custom = customDir + "/Luck/luck_eff";
+		VImg vcustom = new VImg(custom + ".png");
+		ImgCut iccustom = ImgCut.newIns(custom + ".imgcut");
+		effas.A_LUCK = new EffAnim<>(custom, vcustom, iccustom, LuckEff.values());
+		effas.A_E_LUCK = new EffAnim<>(custom, vcustom, iccustom, LuckEff.values());
 		effas.A_E_LUCK.rev = true;
 		readFever();
+
+		custom = customDir + "/Money/money_eff";
+		vcustom = new VImg(custom + ".png");
+		iccustom = ImgCut.newIns(custom + ".imgcut");
+		effas.A_MONEY = new EffAnim<>(custom, vcustom, iccustom, MoneyEff.values());
 	}
 	public static void readFever() {
 		EffAnimStore effas = CommonStatic.getBCAssets().effas;

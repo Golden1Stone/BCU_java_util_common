@@ -874,17 +874,32 @@ public class Editors {
 
 		map().put("LUCK", new EditControl<>(Proc.LUCK.class, (t) -> {
 			t.prob = MathUtil.clip(t.prob, 0, 100);
-			if (t.type == null) t.type = CommonStatic.LuckType.LUCK_PERC;
+			if (t.type == null) t.type = CommonStatic.StatChangeType.PERC;
 			if (t.prob == 0) {
 				t.time = t.mult = 0;
-				t.type = CommonStatic.LuckType.LUCK_PERC;
+				t.type = CommonStatic.StatChangeType.PERC;
 			} else {
-				if (t.type != CommonStatic.LuckType.LUCK_ADD) t.mult = Math.max(0, t.mult);
+				if (t.type == CommonStatic.StatChangeType.PERC) t.mult = Math.max(0, t.mult);
+				else if (t.type == CommonStatic.StatChangeType.SET) t.mult = MathUtil.clip(t.mult,0,100);
 				t.time = Math.max(1, t.time);
 			}
 		}));
 
 		map().put("IMULUCK", imuad);
+
+		map().put("MONEY", new EditControl<>(Proc.MONEY.class, (t) -> {
+			t.prob = MathUtil.clip(t.prob, 0, 100);
+			if (t.type == null) t.type = CommonStatic.StatChangeType.PERC;
+			if (t.prob == 0) {
+				t.time = t.mult = 0;
+				t.type = CommonStatic.StatChangeType.PERC;
+				t.earnings = CommonStatic.MoneyEarnType.ONKILL;
+			} else {
+				t.time = Math.max(1, t.time);
+			}
+		}));
+
+		map().put("IMUMONEY", imuad);
 	}
 
 	private static void setComponentVisibility(EditorGroup egg, boolean boo, int field) {

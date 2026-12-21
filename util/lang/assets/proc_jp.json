@@ -1699,5 +1699,69 @@
         "tooltip": "The camera returns to where it was before"
       }
     }
+  },
+  "MONEY": {
+    "abbr_name": "Extra Bounty",
+    "full_name": "Ex.Bounty",
+    "tooltip": null,
+    "format": [
+      "(prob)% chance to apply Extra Bounty, earning [(earnings.ordinal()==0){on kill}(earnings.ordinal()==1){on kb}(earnings.ordinal()==2){on hit}] ",
+      "[(type.ordinal()==2){(mult) cents}(type.ordinal()<2){the drop amount}]",
+      " [(type.ordinal()==0){multiplied by (mult)%}(type.ordinal()==1){[(mult>=0){plus}(mult<0){minus}] (_abs(mult)) cents}], for (time)f."],
+    "class": {
+      "prob": {
+        "name": "chance",
+        "tooltip": null
+      },
+      "type": {
+        "name": "type",
+        "tooltip": [
+          "PERC: Multiply amount by a percentage.<br>",
+          "ADD: Change amount by a fixed value.<br>",
+          "SET: Set amount."
+        ]
+      },
+      "time": {
+        "name": "duration",
+        "tooltip": null
+      },
+      "mult": {
+        "name": "percent",
+        "tooltip": null
+      },
+      "earnings": {
+        "name": "earnings",
+        "tooltip": [
+          "ONKILL: Earn this amount instead of usual drop.<br>",
+          "ONKB: Earn amount on every KB, excluding on death.<br>",
+          "ONHIT: Earn amount on every hit."
+        ]
+      }
+    }
+  }
+},
+  "IMUMONEY": {
+    "abbr_name": "Imu. Ex. Bounty",
+    "full_name": "Immune/Resistant to Extra Bounty",
+    "tooltip": null,
+    "format": ["[(mult!=0&block!=100){[(mult==100){Immune}(mult<100&mult>0){Resistant}(mult<0){Weak}] to Extra Bounty",
+      "[(mult<100&mult>0){ (_left)Decreases duration by (mult)%(_right)}(mult<0){ (_left)Increases duration by (_abs(mult))%(_right)}]",
+      "[(block!=0&block<100){ & }]}][(block!=0){Ex. Bounty [(block==100){blocker}(block<100&block>0){absorber}(block<0){increaser}]",
+      "[(block<100&block>0){ (_left)Decreases duration by (block)%(_right)}(block<0){ (_left)Increases duration by (_abs(block))%(_right)}]}]",
+      "[(smartImu!=0){. Only affects ex. bounty [(smartImu>0){debuffs}(smartImu<0){buffs}]}]"],
+    "class": {
+      "mult": {
+        "name": "percent",
+        "tooltip": "Set negative to make this unit weak to the effect."
+      },
+      "block": {
+        "name": "Blocker",
+        "tooltip": "Set from 1 to 99 to reduce Ex. Bounty time. Set to 100 to completely block it. Set negative to increase the effect."
+      },
+      "smartImu": {
+        "name": "Ignore",
+        "tooltip": "0 = Resist buffs and debuffs, 1 = Only resistant to debuffs, -1 = Only resistant to buffs. (Yes, this one works)."
+      }
+    }
   }
 }

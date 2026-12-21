@@ -46,12 +46,26 @@ public class CommonStatic {
 			return displayName;
 		}
 	}
-	public enum LuckType {
-		LUCK_PERC("Percentage Change"), LUCK_ADD("Value Change"), LUCK_SET("Set Change");
+	public enum StatChangeType {
+		PERC("Percentage Change"), ADD("Value Change"), SET("Set Change");
 
 		private final String displayName;
 
-		LuckType(String displayName) {
+		StatChangeType(String displayName) {
+			this.displayName = displayName;
+		}
+
+		@Override
+		public String toString() {
+			return displayName;
+		}
+	}
+	public enum MoneyEarnType {
+		ONKILL("On Kill"), ONKB("On KB"), ONHIT("On Hit");
+
+		private final String displayName;
+
+		MoneyEarnType(String displayName) {
 			this.displayName = displayName;
 		}
 

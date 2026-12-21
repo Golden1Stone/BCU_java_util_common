@@ -46,6 +46,12 @@
     "DEBUFF": "debuff",
     "SET": "set"
   },
+  "MoneyEff": {
+    "BAG": "KB increase",
+    "COIN": "Hit increase",
+    "DOLLARS": "KB decrease",
+    "CAP": "Hit decrease"
+  },
   "WaveType": {
     "DEF": "デフォルト"
   },

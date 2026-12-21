@@ -72,7 +72,21 @@ public class EEnemy extends Entity {
 			float mul = basis.b.t().getDropMulti()
 					* (1 + (StageLimit.isComboBanned(basis.est.lim, Data.C_MEAR) ? 0 : basis.b.getInc(Data.C_MEAR, unitsHit)) * 0.01f)
 					* (1 + (status[P_BOUNTY][0] / 100f));
-			basis.money = (int) (basis.money + mul * ((MaskEnemy) data).getDrop());
+			double Drop = ((MaskEnemy) data).getDrop();
+			if (status[P_MONEY][0] > 1 && status[P_MONEY][3] == 0){
+				switch (status[P_MONEY][2]) {
+					case 0:
+						Drop *= status[P_MONEY][1] * 0.01;
+						break;
+					case 1:
+						Drop += status[P_MONEY][1] * 100;
+						break;
+					case 2:
+						Drop = status[P_MONEY][1] * 100;
+						break;
+				}
+			}
+			basis.addMoney(mul * Drop,true);
 		}
 		if (basis.st.trail && !basis.isDojoOvertime() && basis.isActive() && atk == KillMode.NORMAL) {
 			int lineScore = line != -1 ? basis.st.data.getSimple(line).score : 0;

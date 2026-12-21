@@ -46,6 +46,7 @@ public class AnimTypeLocale {
 		Collections.addAll(TYPES, EffAnim.GuardEff.values());
 		Collections.addAll(TYPES, EffAnim.BlastEff.values());
 		Collections.addAll(TYPES, EffAnim.LuckEff.values());
+		Collections.addAll(TYPES, EffAnim.MoneyEff.values());
 	}
 
 	public static void read() {

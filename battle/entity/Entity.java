@@ -357,6 +357,24 @@ public abstract class Entity extends AbEntity {
 				if (status[P_LUCK][2] == 1) index = status[P_LUCK][1] < 0 ? LuckEff.DEBUFF : LuckEff.BUFF;
 				else if (status[P_LUCK][2] == 2) index = LuckEff.SET;
 				effs[id] = eff.getEAnim(index);
+			} else if (t == P_MONEY) {
+				EffAnim<MoneyEff> eff = effas().A_MONEY;
+				MoneyEff index;
+				boolean small = false;
+				float Drop;
+				if(e instanceof EEnemy) Drop = ((MaskEnemy) e.data).getDrop();
+				else Drop = ((MaskUnit) e.data).getPrice();
+				if (status[P_MONEY][3] == 2) small = true;
+				if (small) {
+					if (status[P_MONEY][1] == 1) index = status[P_MONEY][1] + Drop < 0 ? MoneyEff.CAP: MoneyEff.COIN;
+					else if (status[P_MONEY][2] == 2) index = status[P_MONEY][1] < 0 ? MoneyEff.CAP: MoneyEff.COIN;
+					else index = status[P_MONEY][1] < 0 ? MoneyEff.CAP: MoneyEff.COIN;
+				} else {
+					if (status[P_MONEY][1] == 1) index = status[P_MONEY][1] + Drop < 0 ? MoneyEff.DOLLARS: MoneyEff.BAG;
+					else if (status[P_MONEY][2] == 2) index = status[P_MONEY][1] < 0 ? MoneyEff.DOLLARS: MoneyEff.BAG;
+					else index = status[P_MONEY][1] < 0 ? MoneyEff.DOLLARS: MoneyEff.BAG;
+				}
+				effs[A_MONEY] = eff.getEAnim(index);
 			} else if (t == P_SPEEDUP) {
 				int id = dire == -1 ? A_SPEED : A_E_SPEED;
 				EffAnim<SpeedEff> eff = dire == -1 ? effas().A_SPEED : effas().A_E_SPEED;
@@ -525,6 +543,11 @@ public abstract class Entity extends AbEntity {
 				byte id = dire == -1 ? A_LUCK : A_E_LUCK;
 				effs[id] = null;
 			}
+
+			if (status[A_MONEY][0] == 0) {
+				effs[A_MONEY] = null;
+			}
+
 
 			byte healId = e.dire == -1 ? A_HEAL : A_E_HEAL;
 
@@ -1925,7 +1948,7 @@ public abstract class Entity extends AbEntity {
 					Proc reflectProc = Proc.blank();
 					String[] par = { "CRIT", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "CURSE", "SNIPER", "VOLC", "MINIVOLC", "WAVE",
 							"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "ARMOR", "SPEED", "LETHARGY", "SHIELDBREAK", "MINIWAVE",
-							"DELAY", "LUCK" };
+							"DELAY", "LUCK", "MONEY" };
 
 					if (counter.type.procType == 1 || counter.type.procType == 3)
 						for (String s0 : par)
@@ -2296,6 +2319,22 @@ public abstract class Entity extends AbEntity {
 			} else
 				anim.getEff(INV);
 		}
+
+
+		if (atkProc.MONEY.time > 0) {
+			int res = Proc.checkSmartImu(atkProc.MONEY.mult, getProc().IMUMONEY.smartImu, getProc().IMUMONEY.mult < 0) ? getProc().IMUMONEY.mult : 0;
+
+			if (res < 100) {
+				int val = (int) (atkProc.MONEY.time * time);
+				status[P_MONEY][0] = val * (100 - res) / 100;
+				status[P_MONEY][1] = atkProc.MONEY.mult;
+				status[P_MONEY][2] = atkProc.MONEY.type.ordinal();
+				status[P_MONEY][3] = atkProc.MONEY.earnings.ordinal();
+
+				anim.getEff(P_MONEY);
+			} else
+				anim.getEff(INV);
+		}
 		return true;
 	}
 
@@ -2333,7 +2372,6 @@ public abstract class Entity extends AbEntity {
 	public void interrupt(int t, float d) {
 		if(isBase && health <= 0)
 			return;
-
 		kb.interrupt(t, d);
 	}
 
@@ -2388,12 +2426,51 @@ public abstract class Entity extends AbEntity {
 			damage = (long) (damage * (100 + status[P_ARMOR][1]) / 100.0);
 		}
 		boolean wasAlive = health > 0;
-		if (!isBase && damage > 0 && kbTime <= 0 && kbTime != -1 && (ext <= damage * hb || health < damage))
+		if (!isBase && damage > 0 && kbTime <= 0 && kbTime != -1 && (ext <= damage * hb || health < damage)) {
+			if (health > damage && status[P_MONEY][0] > 0 && status[P_MONEY][3] == 1) {
+				float Drop;
+				if(this instanceof EEnemy) Drop = ((MaskEnemy) data).getDrop() * basis.b.t().getDropMulti();
+				else Drop = ((MaskUnit) data).getPrice();
+				switch (status[P_MONEY][2]) {
+					case 0:
+						Drop *= status[P_MONEY][1] * 0.01;
+						break;
+					case 1:
+						Drop += status[P_MONEY][1] * 100;
+						break;
+					case 2:
+						Drop = status[P_MONEY][1] * 100;
+						break;
+				}
+				basis.addMoney(Drop,this instanceof EEnemy);
+			}
 			interrupt(INT_HB, KB_DIS[INT_HB]);
+		}
 		if (damage > 0 && isBase && basis.activeGuard == 1) {
 			anim.getEff(GUARD_HOLD);
 		} else {
 			health -= damage;
+		}
+		if (damage > 0)
+		{
+			if (status[P_MONEY][0] > 0 && status[P_MONEY][3] == 2) {
+				float Drop;
+				if(this instanceof EEnemy) Drop = ((MaskEnemy) data).getDrop() * basis.b.t().getDropMulti();
+				else Drop = ((MaskUnit) data).getPrice();
+				switch (status[P_MONEY][2]) {
+					case 0:
+						Drop *= status[P_MONEY][1] * 0.01;
+						break;
+					case 1:
+						Drop += status[P_MONEY][1] * 100;
+						break;
+					case 2:
+						Drop = status[P_MONEY][1] * 100;
+						break;
+				}
+				basis.addMoney(Drop,this instanceof EEnemy);
+				anim.getEff(P_MONEY);
+			}
 		}
 
 		if (health > maxH)
@@ -2424,16 +2501,18 @@ public abstract class Entity extends AbEntity {
 			if (status[P_LUCK][0] > 0) {
 				try{
 					Field f = theProcs.getClass().getDeclaredField("prob");
-					double mult = status[P_LUCK][1] * 0.01;
-					switch (status[P_LUCK][2]) {
-						case 0:
-							f.setInt(theProcs, (int) (MathUtil.clip((int)(f.getInt(theProcs) * mult),0,100)));
-							break;
-						case 1:
-							mult = status[P_LUCK][1];
-							f.setInt(theProcs,  (MathUtil.clip((int)(f.getInt(theProcs) + mult),0,100)));
-							break;
-						case 2: f.setInt(theProcs, status[P_LUCK][1]); break;
+					if (f.getInt(theProcs) != 0) {
+						double mult = status[P_LUCK][1] * 0.01;
+						switch (status[P_LUCK][2]) {
+							case 0:
+								f.setInt(theProcs, (int) (MathUtil.clip((int)(f.getInt(theProcs) * mult),0,100)));
+								break;
+							case 1:
+								mult = status[P_LUCK][1];
+								f.setInt(theProcs,  (MathUtil.clip((int)(f.getInt(theProcs) + mult),0,100)));
+								break;
+							case 2: f.setInt(theProcs, status[P_LUCK][1]); break;
+						}
 					}
 
 				} catch (NoSuchFieldException | IllegalAccessException ignored) {
@@ -2902,6 +2981,8 @@ public abstract class Entity extends AbEntity {
 			status[P_LETHARGY][0]--;
 		if (status[P_LUCK][0] > 0)
 			status[P_LUCK][0]--;
+		if (status[P_MONEY][0] > 0)
+			status[P_MONEY][0]--;
 		if (status[P_BSTHUNT][0] > 0)
 			status[P_BSTHUNT][0]--;
 		else if (status[P_BSTHUNT][1] > 0) {

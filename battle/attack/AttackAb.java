@@ -205,11 +205,11 @@ public abstract class AttackAb extends BattleObj {
 				{
 					boolean BlockSmartLuck = false;
 					switch (proc.LUCK.type) {
-						case LUCK_PERC:
-						case LUCK_SET:
+						case PERC:
+						case SET:
 							BlockSmartLuck = Proc.checkSmartImu(proc.LUCK.mult + 100, imus.IMULUCK.smartImu, imus.IMULUCK.block < 0);
 							break;
-						case LUCK_ADD:
+						case ADD:
 							BlockSmartLuck = Proc.checkSmartImu(proc.LUCK.mult, imus.IMULUCK.smartImu, imus.IMULUCK.block < 0);
 							break;
 					}

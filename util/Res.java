@@ -118,6 +118,25 @@ public class Res extends ImgCore {
 		return sym.draw(input);
 	}
 
+	public static P getMoneyUp(int mon, SymCoord sym) {
+		BCAuxAssets aux = CommonStatic.getBCAssets();
+		int[] val0 = getLab(mon);
+		FakeImage[] input = new FakeImage[val0.length + 1];
+
+		if (mon >= 0) {
+			input[0] = aux.num[0][11].getImg();
+		}
+		else {
+			input[0] = aux.num[0][12].getImg();
+		}
+		for (int i = 0; i < val0.length + 1; i++) {
+			if (i > 0)
+				input[i] = aux.num[0][val0[i - 1]].getImg();
+		}
+		sym.r = 0.5f;
+		return sym.draw(input);
+	}
+
 	public static P getWorkerLv(int lv, boolean enable, SymCoord coor) {
 		BCAuxAssets aux = CommonStatic.getBCAssets();
 
@@ -178,17 +197,14 @@ public class Res extends ImgCore {
 	}
 
 	private static int[] getLab(long cost) {
-		if (cost < 0)
-			cost = 0;
-
-		int len = (int) Math.log10(cost == 0 ? 1 : cost) + 1;
+		int len = (int) Math.log10(Math.abs(cost == 0 ? 1 : cost)) + 1;
 
 		if (len < 0)
 			len = 0;
 
 		int[] input = new int[len];
 		for (int i = 0; i < len; i++) {
-			input[len - i - 1] = (int) (cost % 10);
+			input[len - i - 1] = (int) (Math.abs(cost) % 10);
 			cost /= 10;
 		}
 		return input;
@@ -332,11 +348,13 @@ public class Res extends ImgCore {
 		aux.icon[1][P_SPEEDUP] = new VImg("./org/page/icons/Speed.png");
 		aux.icon[1][P_HPREGEN] = new VImg("./org/page/icons/Regeneration.png");
 		aux.icon[1][P_LETHARGY] = new VImg("./org/page/icons/Lethargy.png");
-		VImg luckImg = new VImg("./custom/Luck/luck_icon.png");
-		ImgCut luckImgCut = ImgCut.newIns("./custom/Luck/luck_icon.imgcut");
-		FakeImage[] luckparts = luckImgCut.cut(luckImg.getImg());
-		aux.icon[1][P_LUCK] = new VImg(luckparts[1]);
-		aux.icon[1][P_IMULUCK] = new VImg(luckparts[2]);
+		VImg customImg = new VImg("./custom/custom_icon.png");
+		ImgCut customImgCut = ImgCut.newIns("./custom/custom_icon.imgcut");
+		FakeImage[] customparts = customImgCut.cut(customImg.getImg());
+		aux.icon[1][P_LUCK] = new VImg(customparts[0]);
+		aux.icon[1][P_IMULUCK] = new VImg(customparts[1]);
+		aux.icon[1][P_MONEY] = new VImg(customparts[2]);
+		aux.icon[1][P_IMUMONEY] = new VImg(customparts[3]);
 		CommonStatic.getConfig().icon = false;
 	}
 
@@ -350,19 +368,22 @@ public class Res extends ImgCore {
 		FakeImage[] parts = ic001.cut(img001.getImg());
 		int[] vals = new int[] { 5, 19, 30, 40, 51, 62, 73, 88, 115 };
 		int[] adds = new int[] { 1, 2, 2, 0, 0, 1, 1, 1, 0 };
-		aux.num[0] = new VImg[12];
+		aux.num[0] = new VImg[13];
 		aux.num[5] = new VImg[12];
 		for (int i = 0; i < 9; i++) {
 			for (int j = 0; j < 10; j++)
 				aux.num[i][j] = new VImg(parts[vals[i] - 5 + j]);
 			if (adds[i] == 1)
 				aux.num[i][10] = new VImg(parts[vals[i] + 5]);
-			if (adds[i] == 2)
+			else if (adds[i] == 2)
 				aux.num[i][10] = new VImg(parts[vals[i] - 6]);
-			if (i == 0)
+			if (i == 0) {
 				aux.num[i][11] = new VImg(parts[103]);
-			if (i == 5)
+				aux.num[i][12] = new VImg("./custom/Minus.png");
+			}
+			else if (i == 5) {
 				aux.num[i][11] = new VImg(parts[108]);
+			}
 		}
 		aux.battle[0][3] = new VImg(parts[81]);
 
