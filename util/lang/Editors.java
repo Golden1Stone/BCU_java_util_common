@@ -900,6 +900,20 @@ public class Editors {
 		}));
 
 		map().put("IMUMONEY", imuad);
+
+		map().put("BLIND", new EditControl<>(Proc.BLIND.class, (t) -> {
+			t.prob = MathUtil.clip(t.prob, 0, 100);
+			if (t.type == null) t.type = CommonStatic.StatChangeType.PERC;
+			if (t.prob == 0) {
+				t.time = t.mult = 0;
+				t.type = CommonStatic.StatChangeType.PERC;
+				t.ld = false;
+			} else {
+				t.time = Math.max(1, t.time);
+			}
+		}));
+
+		map().put("IMUBLIND", imuad);
 	}
 
 	private static void setComponentVisibility(EditorGroup egg, boolean boo, int field) {

@@ -212,7 +212,7 @@ public class EUnit extends Entity {
 			basis.addMoney(Price,false);
 		}
 		if (getProc().MONEYBACK.exists())
-			basis.money += basis.elu.price[index[0]][index[1]] * getProc().MONEYBACK.mult / 100;
+			basis.addMoney(basis.elu.price[index[0]][index[1]] * getProc().MONEYBACK.mult * 0.01f,false);
 		if (getProc().CANONCHARGE.exists() && basis.cannon < basis.maxCannon - 1)
 			basis.cannon = Math.min(basis.maxCannon - 1, basis.cannon + getProc().CANONCHARGE.mult);
 	}

@@ -86,7 +86,8 @@ public class EEnemy extends Entity {
 						break;
 				}
 			}
-			basis.addMoney(mul * Drop,true);
+			if (basis.isActive())
+				basis.addMoney(mul * Drop,true);
 		}
 		if (basis.st.trail && !basis.isDojoOvertime() && basis.isActive() && atk == KillMode.NORMAL) {
 			int lineScore = line != -1 ? basis.st.data.getSimple(line).score : 0;

@@ -922,6 +922,20 @@ public class Data {
 			public CommonStatic.MoneyEarnType earnings = CommonStatic.MoneyEarnType.ONKILL;
 		}
 
+		@JsonClass(noTag = NoTag.LOAD)
+		public static class BLIND extends ProcItem {
+			@Order(0)
+			public int prob;
+			@Order(1)
+			public CommonStatic.StatChangeType type = CommonStatic.StatChangeType.PERC;
+			@Order(2)
+			public int time;
+			@Order(3)
+			public int mult;
+			@Order(4)
+			public boolean ld;
+		}
+
         @JsonClass(noTag = NoTag.LOAD)
 		public static class MULTCOUNT extends ProcItem {
 			@Order(0)
@@ -1107,6 +1121,10 @@ public class Data {
 		public final MONEY MONEY = new MONEY();
 		@Order(72)
 		public final IMUAD IMUMONEY = new IMUAD();
+		@Order(73)
+		public final BLIND BLIND = new BLIND();
+		@Order(74)
+		public final IMUAD IMUBLIND = new IMUAD();
 
 		// Talent orbs, shouldn't be given @Order unless allowed as editable fields
 		public final MINIVOLC MINIDEATHSURGE = new MINIVOLC(); // TODO: implement this as a normal ability?
@@ -1505,7 +1523,9 @@ public class Data {
     public static final int P_IMULUCK = 70;
 	public static final int P_MONEY = 71;
 	public static final int P_IMUMONEY = 72;
-    public static final byte PROC_TOT = 73;
+	public static final int P_BLIND = 73;
+	public static final int P_IMUBLIND = 74;
+    public static final byte PROC_TOT = 75;
 	public static final byte PROC_WIDTH = 6;
 
 	public static final int SCORE_WEAK = 0;
@@ -1602,7 +1622,7 @@ public class Data {
 	 * Procs in this list are removed when an unit is hit and has a barrier or Aku shield active
 	 */
 	public static final byte[] REMOVABLE_PROC = {
-			P_STOP, P_SLOW, P_WEAK, P_CURSE, P_SEAL, P_POISON, P_ARMOR, P_SPEED, P_LETHARGY, P_DELAY, P_LUCK, P_MONEY
+			P_STOP, P_SLOW, P_WEAK, P_CURSE, P_SEAL, P_POISON, P_ARMOR, P_SPEED, P_LETHARGY, P_DELAY, P_LUCK, P_MONEY, P_BLIND
 	};
 
 	public static final byte WT_WAVE = 1;
@@ -1830,7 +1850,9 @@ public class Data {
 	public static final byte A_LUCK = 69;
 	public static final byte A_E_LUCK = 70;
 	public static final byte A_MONEY = 71;
-	public static final byte A_TOT = 72;
+	public static final byte A_BLIND = 72;
+	public static final byte A_E_BLIND = 73;
+	public static final byte A_TOT = 74;
 	public static final byte[] A_POIS = { A_POI0, A_POI1, A_POI2, A_POI3, A_POI4, A_POI5, A_POI6, A_POI7 };
 
 	// atk type index used in filter page
@@ -2079,7 +2101,7 @@ public class Data {
 	public static final int SPIRIT_SUMMON_RANGE = 150;
 	public static final int SPIRIT_SUMMON_DELAY = 15; // unsure
 	public static final int SUPER_SAGE_RESIST = 70; // todo: sage value consistency to match other percentage data standard
-	public static final String[] SUPER_SAGE_RESIST_TYPE = { "IMUWEAK", "IMUSTOP", "IMUSLOW", "IMUCURSE", "IMUKB", "IMUWARP", "IMUDELAY", "IMULUCK", "IMUMONEY" };
+	public static final String[] SUPER_SAGE_RESIST_TYPE = { "IMUWEAK", "IMUSTOP", "IMUSLOW", "IMUCURSE", "IMUKB", "IMUWARP", "IMUDELAY", "IMULUCK", "IMUMONEY", "IMUBLIND" };
 	public static final float SUPER_SAGE_HUNTER_ATTACK = 1.2f;
 	public static final float SUPER_SAGE_HUNTER_HP = 0.5f;
 	public static final float SUPER_SAGE_HUNTER_RESIST = 0.7f;

@@ -35,7 +35,7 @@ public class AnimTypeLocale {
 		Collections.addAll(TYPES, EffAnim.DefEff.values());
 		Collections.addAll(TYPES, EffAnim.KBEff.values());
 		Collections.addAll(TYPES, EffAnim.SniperEff.values());
-		Collections.addAll(TYPES, EffAnim.LethEff.values());
+		Collections.addAll(TYPES, EffAnim.ArmorEff.values());
 		Collections.addAll(TYPES, EffAnim.SpeedEff.values());
 		Collections.addAll(TYPES, EffAnim.VolcEff.values());
 		Collections.addAll(TYPES, EffAnim.WarpEff.values());
@@ -45,8 +45,10 @@ public class AnimTypeLocale {
 		Collections.addAll(TYPES, EffAnim.DmgCap.values());
 		Collections.addAll(TYPES, EffAnim.GuardEff.values());
 		Collections.addAll(TYPES, EffAnim.BlastEff.values());
+		Collections.addAll(TYPES, EffAnim.LethEff.values());
 		Collections.addAll(TYPES, EffAnim.LuckEff.values());
 		Collections.addAll(TYPES, EffAnim.MoneyEff.values());
+		Collections.addAll(TYPES, EffAnim.BuffEff.values());
 	}
 
 	public static void read() {

@@ -375,6 +375,13 @@ public abstract class Entity extends AbEntity {
 					else index = status[P_MONEY][1] < 0 ? MoneyEff.DOLLARS: MoneyEff.BAG;
 				}
 				effs[A_MONEY] = eff.getEAnim(index);
+			} else if (t == P_BLIND) {
+				int id = dire == -1 ? A_BLIND : A_E_BLIND;
+				EffAnim<BuffEff> eff = dire == -1 ? effas().A_BLIND : effas().A_E_BLIND;
+				BuffEff index = status[P_BLIND][1] < 100 ? BuffEff.DEBUFF : BuffEff.BUFF;
+				if (status[P_BLIND][2] == 1) index = status[P_BLIND][1] < 0 ? BuffEff.DEBUFF : BuffEff.BUFF;
+				else if (status[P_BLIND][2] == 2) index = status[P_BLIND][1] <  e.data.getRange() ? BuffEff.DEBUFF : BuffEff.BUFF;
+				effs[id] = eff.getEAnim(index);
 			} else if (t == P_SPEEDUP) {
 				int id = dire == -1 ? A_SPEED : A_E_SPEED;
 				EffAnim<SpeedEff> eff = dire == -1 ? effas().A_SPEED : effas().A_E_SPEED;
@@ -535,8 +542,7 @@ public abstract class Entity extends AbEntity {
 			}
 
 			if (status[P_LETHARGY][0] == 0) {
-				byte id = A_LETHARGY;
-				effs[id] = null;
+				effs[A_LETHARGY] = null;
 			}
 
 			if (status[P_LUCK][0] == 0) {
@@ -544,8 +550,13 @@ public abstract class Entity extends AbEntity {
 				effs[id] = null;
 			}
 
-			if (status[A_MONEY][0] == 0) {
+			if (status[P_MONEY][0] == 0) {
 				effs[A_MONEY] = null;
+			}
+
+			if (status[P_BLIND][0] == 0) {
+				byte id = dire == -1 ? A_BLIND : A_E_BLIND;
+				effs[id] = null;
 			}
 
 
@@ -1948,7 +1959,7 @@ public abstract class Entity extends AbEntity {
 					Proc reflectProc = Proc.blank();
 					String[] par = { "CRIT", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "CURSE", "SNIPER", "VOLC", "MINIVOLC", "WAVE",
 							"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "ARMOR", "SPEED", "LETHARGY", "SHIELDBREAK", "MINIWAVE",
-							"DELAY", "LUCK", "MONEY" };
+							"DELAY", "LUCK", "MONEY", "BLIND"};
 
 					if (counter.type.procType == 1 || counter.type.procType == 3)
 						for (String s0 : par)
@@ -2332,6 +2343,22 @@ public abstract class Entity extends AbEntity {
 				status[P_MONEY][3] = atkProc.MONEY.earnings.ordinal();
 
 				anim.getEff(P_MONEY);
+			} else
+				anim.getEff(INV);
+		}
+
+
+		if (atkProc.BLIND.time > 0) {
+			int res = Proc.checkSmartImu(atkProc.BLIND.mult, getProc().IMUBLIND.smartImu, getProc().IMUBLIND.mult < 0) ? getProc().IMUBLIND.mult : 0;
+
+			if (res < 100) {
+				int val = (int) (atkProc.BLIND.time * time);
+				status[P_BLIND][0] = val * (100 - res) / 100;
+				status[P_BLIND][1] = atkProc.BLIND.mult;
+				status[P_BLIND][2] = atkProc.BLIND.type.ordinal();
+				status[P_BLIND][3] = !atkProc.BLIND.ld ? 0 : 1;
+
+				anim.getEff(Data.P_BLIND);
 			} else
 				anim.getEff(INV);
 		}
@@ -2865,7 +2892,7 @@ public abstract class Entity extends AbEntity {
 				gra.drawRect(x, y, w, h);
 		}
 		gra.setColor(FakeGraphics.YELLOW);
-		int x = (int) ((pos + data.getRange() * dire) * rat * siz + poa);
+		int x = (int) ((pos + getRange() * dire) * rat * siz + poa);
 		gra.drawLine(x, py, x, py + h);
 		gra.setColor(FakeGraphics.BLUE);
 		int bx = (int) ((dire == -1 ? pos : pos - data.getWidth()) * rat * siz + poa);
@@ -2983,6 +3010,8 @@ public abstract class Entity extends AbEntity {
 			status[P_LUCK][0]--;
 		if (status[P_MONEY][0] > 0)
 			status[P_MONEY][0]--;
+		if (status[P_BLIND][0] > 0)
+			status[P_BLIND][0]--;
 		if (status[P_BSTHUNT][0] > 0)
 			status[P_BSTHUNT][0]--;
 		else if (status[P_BSTHUNT][1] > 0) {
@@ -3041,5 +3070,52 @@ public abstract class Entity extends AbEntity {
 	public void setWaitTime(int t) {
 		waitTime = t;
 		waitTBA = -1;
+	}
+
+	public int getRange() {
+		float range = data.getRange();
+		if (status[P_BLIND][0] > 0)
+		{
+			switch (status[P_BLIND][2]){
+				case 0:
+					range *= status[P_BLIND][1] * 0.01f;
+					break;
+				case 1:
+					range += status[P_BLIND][1];
+					break;
+				case 2:
+					range = status[P_BLIND][1];
+					break;
+			}
+		}
+		return (int)range;
+	}
+
+	public int[] getLDsize(int ind) {
+		float ldShort = data.getAtkModel(ind).getShortPoint(),ldLong = data.getAtkModel(ind).getLongPoint();
+		if (status[P_BLIND][3] == 1 && status[P_BLIND][0] > 0)
+		{
+			float value = 0;
+			switch (status[P_BLIND][2]){
+				case 0:
+					value = (ldLong - ldShort) * status[P_BLIND][1] * 0.01f;
+					value -= (ldLong - ldShort);
+					value *= 0.5f;
+					break;
+				case 1:
+				case 2:
+					value = (ldLong - ldShort) * ((float) status[P_BLIND][1] / data.getRange()) * 0.5f;
+					break;
+			}
+			if (ldLong > 0 && ldShort - value < 0) {
+				ldShort = 0;
+				ldLong += value - ldShort;
+			} else if (ldLong <= 0 && ldShort - value > 0) {
+				ldLong = 0;
+				ldShort -= value - ldShort;
+			} else ldShort -= value;
+			ldLong += value;
+		}
+		return new int[] {(int)ldShort, (int)ldLong};
 	}
 }

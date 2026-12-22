@@ -355,6 +355,8 @@ public class Res extends ImgCore {
 		aux.icon[1][P_IMULUCK] = new VImg(customparts[1]);
 		aux.icon[1][P_MONEY] = new VImg(customparts[2]);
 		aux.icon[1][P_IMUMONEY] = new VImg(customparts[3]);
+		aux.icon[1][P_BLIND] = new VImg(customparts[4]);
+		aux.icon[1][P_IMUBLIND] = new VImg(customparts[5]);
 		CommonStatic.getConfig().icon = false;
 	}
 

@@ -299,6 +299,10 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		public EffAnim<LuckEff> A_E_LUCK;
 		@Order(88)
 		public EffAnim<MoneyEff> A_MONEY;
+		@Order(89)
+		public EffAnim<BuffEff> A_BLIND;
+		@Order(90)
+		public EffAnim<BuffEff> A_E_BLIND;
 
 		public EffAnim<?>[] values() {
 			Field[] fld = FieldOrder.getDeclaredFields(EffAnimStore.class);
@@ -411,9 +415,8 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		}
 	}
 
-
 	public enum LethEff implements EffType<LethEff> {
-		BUFF("_down"), DEBUFF("_up");
+		DEBUFF("_up"), BUFF("_down");
 
 		private final String path;
 
@@ -422,7 +425,24 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		}
 
 		@Override
-		public String path() { return path; }
+		public String path() {
+			return path;
+		}
+	}
+
+	public enum BuffEff implements EffType<BuffEff> {
+		BUFF("_buff"), DEBUFF("_debuff");
+
+		private final String path;
+
+		BuffEff(String str) {
+			path = str;
+		}
+
+		@Override
+		public String path() {
+			return path;
+		}
 	}
 
 	public enum LuckEff implements EffType<LuckEff> {
@@ -755,12 +775,18 @@ public class EffAnim<T extends Enum<T> & EffAnim.EffType<T>> extends AnimD<EffAn
 		effas.A_LUCK = new EffAnim<>(custom, vcustom, iccustom, LuckEff.values());
 		effas.A_E_LUCK = new EffAnim<>(custom, vcustom, iccustom, LuckEff.values());
 		effas.A_E_LUCK.rev = true;
-		readFever();
 
 		custom = customDir + "/Money/money_eff";
 		vcustom = new VImg(custom + ".png");
 		iccustom = ImgCut.newIns(custom + ".imgcut");
 		effas.A_MONEY = new EffAnim<>(custom, vcustom, iccustom, MoneyEff.values());
+
+		custom = customDir + "/Blind/blind_eff";
+		vcustom = new VImg(custom + ".png");
+		iccustom = ImgCut.newIns(custom + ".imgcut");
+		effas.A_BLIND = new EffAnim<>(custom, vcustom, iccustom, BuffEff.values());
+		effas.A_E_BLIND = new EffAnim<>(custom, vcustom, iccustom, BuffEff.values());
+		effas.A_E_BLIND.rev = true;
 	}
 	public static void readFever() {
 		EffAnimStore effas = CommonStatic.getBCAssets().effas;

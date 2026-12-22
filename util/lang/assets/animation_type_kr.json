@@ -34,8 +34,12 @@
     "DEBUFF": "디버프"
   },
   "LethEff": {
-    "BUFF": "buff",
-    "DEBUFF": "debuff"
+    "BUFF": "버프",
+    "DEBUFF": "디버프"
+  },
+  "BuffEff": {
+    "BUFF": "버프",
+    "DEBUFF": "디버프"
   },
   "SpeedEff": {
     "UP": "증가",

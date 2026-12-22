@@ -34,8 +34,12 @@
     "DEBUFF": "減少"
   },
   "LethEff": {
-    "BUFF": "buff",
-    "DEBUFF": "debuff"
+    "BUFF": "増加",
+    "DEBUFF": "減少"
+  },
+  "BuffEff": {
+    "BUFF": "増加",
+    "DEBUFF": "減少"
   },
   "SpeedEff": {
     "UP": "増加",

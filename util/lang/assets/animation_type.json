@@ -37,6 +37,10 @@
         "BUFF": "buff",
         "DEBUFF": "debuff"
     },
+    "BuffEff": {
+        "BUFF": "buff",
+        "DEBUFF": "debuff"
+    },
     "SpeedEff": {
         "UP": "increase",
         "DOWN": "decrease"

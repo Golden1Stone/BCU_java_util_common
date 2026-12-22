@@ -211,11 +211,12 @@ public abstract class AtkModelEntity extends AtkModelAb {
 		float d0, d1;
 		d0 = d1 = e.pos;
 		if (!data.isLD(ind) && !data.isOmni(ind)) {
-			d0 += data.getRange() * dire;
+			d0 += e.getRange() * dire;
 			d1 -= data.getWidth() * dire;
 		} else {
-			d0 += data.getAtkModel(ind).getShortPoint() * dire;
-			d1 += data.getAtkModel(ind).getLongPoint() * dire;
+			int[] ldsize = e.getLDsize(ind);
+			d0 += ldsize[0] * dire;
+			d1 += ldsize[1] * dire;
 		}
 		return new float[] { d0, d1 };
 	}
@@ -286,7 +287,7 @@ public abstract class AtkModelEntity extends AtkModelAb {
 		int dire = e.dire;
 		float d0, d1;
 		d0 = d1 = e.pos;
-		d0 += data.getRange() * dire;
+		d0 += e.getRange() * dire;
 		d1 -= data.getWidth() * dire;
 		return new float[] { d0, d1 };
 	}
@@ -334,7 +335,7 @@ public abstract class AtkModelEntity extends AtkModelAb {
 		String[] par = {
 				"CRIT", "WAVE", "KB", "WARP", "STOP", "SLOW", "WEAK", "POISON", "MOVEWAVE", "CURSE", "SNIPER",
 				"BOSS", "SEAL", "BREAK", "SUMMON", "SATK", "POIATK", "VOLC", "ARMOR", "SPEED", "LETHARGY", "MINIWAVE", "SHIELDBREAK",
-				"MINIVOLC", "METALKILL", "BLAST", "DELAY", "LUCK", "MONEY"
+				"MINIVOLC", "METALKILL", "BLAST", "DELAY", "LUCK", "MONEY", "BLIND"
 		};
 
 		for (String s0 : par) {
